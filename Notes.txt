@@ -1,0 +1,64 @@
+Assignment Notes: Alaska Senate Scraper
+Name: Karan Kumar
+Email: karankumar87a@gmail.com
+Date: 5th November 2025
+
+1. Time Taken
+Total Time: Approximately 2.5 hours.
+
+This includes initial analysis, development of the first (simpler) scraper, debugging dependency and browser version issues (the CDP error), and refactoring to the final, more robust Regex-based solution.
+
+2. Technology Used
+Language: Java (JDK 11)
+
+Build Tool: Apache Maven
+
+Core Libraries:
+
+Selenium: Used for browser automation to navigate pages and extract content.
+
+WebDriverManager: Used to automatically download and manage the correct ChromeDriver for the user's installed Chrome version.
+
+Jackson (com.fasterxml.jackson.core): Used to serialize the list of Java Member objects into a well-formatted JSON file.
+
+Other:
+
+Regular Expressions (Regex): Used to reliably parse unstructured page text for data like "Party" and "District".
+
+A note on "Playwright" and "API": The prompt mentioned these, but a public REST/JSON API for this data was not found. Therefore, the Selenium WebDriver API was used for scraping. Playwright is an alternative to Selenium and was not used.
+
+3. Methodology
+The scraper uses a two-stage, robust approach:
+
+Stage 1: Collect All Links
+
+The program first loads the main https://akleg.gov/senate.php page.
+
+It scrapes this page for all unique links that lead to a member's detail page (e.g., /basis/Member/Detail/...).
+
+These links are stored in a Set to prevent duplicate work.
+
+Stage 2: Scrape Detail Pages
+
+The program then iterates through each unique member link.
+
+For each member page, it loads the page and scrapes the entire text content of the <body>.
+
+This bodyText is then parsed using Regular Expressions (Regex) to reliably find fields like "Party: Republican" and "District: E". This method is much more durable than using CSS selectors, which can break easily.
+
+The contact block ("Session Contact" or "Interim Contact") is located using string matching (indexOf) to extract the Address and Phone.
+
+All extracted data is stored in a Member Java object.
+
+Finally, the list of all Member objects is written to the senators_fixed.json file using the Jackson ObjectMapper.
+
+4. How to Run
+Prerequisites: Ensure you have Java 11 (or newer) and Apache Maven installed.
+
+Open Project: Open the project folder in a Java IDE (like IntelliJ IDEA).
+
+Install Dependencies: The IDE should automatically read the pom.xml and download the required libraries (Selenium, Jackson, etc.). If not, run mvn install from a terminal in the project's root directory.
+
+Run Program: Navigate to src/main/java/com/example/akleg/Main.java and run the main method.
+
+View Output: A Chrome browser will open and perform the scrape. When finished, the results will be in the senators_fixed.json file in the main project folder.

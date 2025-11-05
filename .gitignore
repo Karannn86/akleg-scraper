@@ -1,0 +1,9 @@
+# Maven build folder
+target/
+
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Log files
+*.log
